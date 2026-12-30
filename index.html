@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A SAISEI disc</title>
+<style>
+  body{margin:0;padding:28px 20px;background:#000;color:#fff;font:300 18px/1.4 "Segoe UI",system-ui,sans-serif}
+  h1{font-weight:200;font-size:44px;margin:0}
+  p{opacity:.6;margin:4px 0 24px}
+  li{padding:12px 0;border-top:1px solid #26262c;list-style:none}
+  ol{padding:0}
+  a{display:inline-block;margin:8px 8px 0 0;padding:8px 14px;color:#fff;text-decoration:none;font-size:14px;background:#26262c}
+</style>
+<h1 id="name">no disc here</h1>
+<p id="artist">Scan the code on a SAISEI Player.</p>
+<ol id="tracks"></ol>
+<script>
+// the disc is all in the part of the link after #, so nothing is sent to a server
+const d = new URLSearchParams(location.hash.slice(1));
+if (d.get("n")) {
+  const artist = d.get("a") || "";
+  document.getElementById("name").textContent = d.get("n");
+  document.getElementById("artist").textContent = artist;
+  for (const title of (d.get("t") || "").split("|").filter(Boolean)) {
+    const li = document.createElement("li");
+    li.append(title, document.createElement("br"));
+    const q = encodeURIComponent(title + " " + artist);
+    for (const [label, href] of [["find on Spotify", "https://open.spotify.com/search/" + q],
+                                 ["find on Apple Music", "https://music.apple.com/search?term=" + q]]) {
+      const a = document.createElement("a");
+      a.textContent = label; a.href = href;
+      li.append(a);
+    }
+    document.getElementById("tracks").append(li);
+  }
+}
+</script>
